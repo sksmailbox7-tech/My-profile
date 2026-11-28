@@ -1,0 +1,732 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Amazon | Suraj Kumar - DevOps</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #080d1b;
+  color: white;
+}
+
+/* HEADER */
+header {
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  background: #111827;
+  border-bottom: 2px solid #ff9900;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  color: #ff9900;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+nav a:hover { color: #ff9900; }
+
+/* HERO */
+.hero {
+  padding: 90px 8%;
+  text-align: center;
+  background: linear-gradient(135deg,#17243b,#263b56,#080d1b);
+}
+
+.hero h1 {
+  font-size: 45px;
+  margin-bottom: 20px;
+}
+
+.hero h1 span { color: #ff9900; }
+
+.hero p {
+  color: #bdc8dc;
+  margin-bottom: 25px;
+  line-height: 1.7;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  background: linear-gradient(90deg,#ff9900,#ffc04d);
+  color: #111;
+  font-weight: bold;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 5px;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 18px #ff990077;
+}
+
+/* GENERAL SECTIONS */
+section { padding: 55px 7%; }
+
+.section-title {
+  color: #ffae35;
+  font-size: 29px;
+  margin-bottom: 28px;
+}
+
+/* CATEGORIES */
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 20px;
+}
+
+.category {
+  padding: 28px 15px;
+  text-align: center;
+  background: #131f36;
+  border: 1px solid #394961;
+  border-radius: 12px;
+  transition: .3s;
+}
+
+.category:hover {
+  transform: translateY(-5px);
+  border-color: #ff9900;
+}
+
+/* POSTS */
+.posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 25px;
+}
+
+.post {
+  background: #131f36;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #394961;
+}
+
+.post img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.post-content { padding: 20px; }
+
+.post h3 {
+  color: #ffae35;
+  margin-bottom: 12px;
+}
+
+.post p {
+  color: #bdc8dc;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+
+.delete-btn {
+  padding: 9px 14px;
+  background: #d83d50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* UPLOAD */
+.upload-box {
+  max-width: 650px;
+  padding: 30px;
+  background: #131f36;
+  border: 1px solid #394961;
+  border-radius: 15px;
+}
+
+.upload-box h3 {
+  color: #ffae35;
+  margin-bottom: 15px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border-radius: 7px;
+  border: 1px solid #394961;
+  background: #080d1b;
+  color: white;
+}
+
+textarea {
+  height: 110px;
+  resize: vertical;
+}
+
+/* DEVELOPER PROFILE */
+.developer-profile {
+  background:
+    radial-gradient(circle at top left,#3b2a12,transparent 45%),
+    linear-gradient(135deg,#080d1b,#17243b,#080d1b);
+}
+
+.profile-card {
+  max-width: 850px;
+  margin: auto;
+  padding: 40px;
+  border-radius: 22px;
+  background: linear-gradient(145deg,#172a49,#10182b);
+  border: 1px solid #ff9900;
+  box-shadow: 0 0 30px #ff990022;
+}
+
+.profile-top {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.profile-image {
+  width: 110px;
+  height: 110px;
+  min-width: 110px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#ff9900,#ffcc66);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+}
+
+.profile-info h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.profile-info h3 {
+  color: #ffae35;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.creator-badge {
+  display: inline-block;
+  padding: 9px 15px;
+  background: #46300e;
+  color: #ffc04d;
+  border: 1px solid #ff9900;
+  border-radius: 25px;
+}
+
+.profile-divider {
+  height: 2px;
+  margin: 30px 0;
+  background: linear-gradient(90deg,transparent,#ff9900,transparent);
+}
+
+.brand-info { text-align: center; }
+
+.brand-info h1 {
+  color: #ffae35;
+  font-size: 35px;
+  margin-bottom: 18px;
+}
+
+.brand-info p {
+  color: #bdc8dc;
+  line-height: 1.7;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.skills span {
+  padding: 10px 17px;
+  background: #302719;
+  color: #ffc04d;
+  border: 1px solid #a96d19;
+  border-radius: 25px;
+}
+
+/* CONTACT DETAILS */
+.contact-section {
+  background: #0b1220;
+}
+
+.contact-card {
+  max-width: 750px;
+  margin: auto;
+  padding: 30px;
+  background: #131f36;
+  border: 1px solid #ff9900;
+  border-radius: 18px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 10px;
+  border-bottom: 1px solid #344966;
+  flex-wrap: wrap;
+}
+
+.contact-icon {
+  font-size: 27px;
+  width: 40px;
+}
+
+.contact-info {
+  flex: 1;
+  min-width: 180px;
+}
+
+.contact-info h3 {
+  color: #ffae35;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.contact-info p {
+  color: #e0e7f1;
+  overflow-wrap: anywhere;
+}
+
+.contact-link {
+  display: inline-block;
+  text-decoration: none;
+  background: #ff9900;
+  color: #111;
+  padding: 9px 13px;
+  border-radius: 7px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.contact-link.whatsapp {
+  background: #25d366;
+  color: white;
+}
+
+.contact-link.gmail {
+  background: #ea4335;
+  color: white;
+}
+
+/* FOOTER */
+footer {
+  padding: 30px;
+  text-align: center;
+  background: #111827;
+  border-top: 2px solid #ff9900;
+  color: #bdc8dc;
+  line-height: 1.8;
+}
+
+footer h2 { color: #ff9900; }
+
+footer strong { color: #ffae35; }
+
+/* MOBILE */
+@media(max-width:600px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav { justify-content: center; }
+
+  .hero h1 { font-size: 32px; }
+
+  .profile-card { padding: 25px 18px; }
+
+  .profile-top {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile-info h2 { font-size: 25px; }
+
+  .brand-info h1 { font-size: 27px; }
+
+  .contact-card { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">amazon</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#categories">IT Topics</a>
+    <a href="#updates">Updates</a>
+    <a href="#upload">Upload</a>
+    <a href="#developer">Profile</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <h1>Welcome To <span>My Professional IT Profile</span></h1>
+  <p>
+    Technology | DevOps | Cloud Computing |
+    Networking | Innovation
+  </p>
+  <a href="#developer" class="btn">View My Profile</a>
+  <a href="#contact" class="btn">Contact Me</a>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <h2 class="section-title">Explore IT Categories</h2>
+
+  <div class="categories">
+    <div class="category">💻 Computer Technology</div>
+    <div class="category">🤖 Artificial Intelligence</div>
+    <div class="category">🔐 Cyber Security</div>
+    <div class="category">🌐 Networking</div>
+    <div class="category">📱 Software & Apps</div>
+    <div class="category">☁️ Cloud Computing</div>
+  </div>
+</section>
+
+<!-- UPDATES -->
+<section id="updates">
+  <h2 class="section-title">Latest Technology Updates</h2>
+  <div class="posts" id="postList"></div>
+</section>
+
+<!-- UPLOAD -->
+<section id="upload">
+  <h2 class="section-title">Upload New IT Update</h2>
+
+  <div class="upload-box">
+    <h3>📝 Create Your Technology Post</h3>
+
+    <input type="text" id="postTitle"
+      placeholder="Enter Update Title">
+
+    <select id="postCategory">
+      <option>Computer Technology</option>
+      <option>Artificial Intelligence</option>
+      <option>Cyber Security</option>
+      <option>Networking</option>
+      <option>Software & Apps</option>
+      <option>Cloud Computing</option>
+    </select>
+
+    <textarea id="postDescription"
+      placeholder="Write your IT update here..."></textarea>
+
+    <label>Upload Your Photo</label>
+    <input type="file" id="postImage" accept="image/*">
+
+    <button class="btn" onclick="addPost()">
+      🚀 Publish Update
+    </button>
+  </div>
+</section>
+
+<!-- DEVELOPER PROFILE -->
+<section class="developer-profile" id="developer">
+
+  <div class="profile-card">
+
+    <div class="profile-top">
+      <div class="profile-image">👨‍💻</div>
+
+      <div class="profile-info">
+        <h2>Suraj Kumar</h2>
+        <h3>DevOps Engineer | Website Developer</h3>
+
+        <span class="creator-badge">
+          ✨ Professional IT Profile
+        </span>
+      </div>
+    </div>
+
+    <div class="profile-divider"></div>
+
+    <div class="brand-info">
+      <h1>AMAZON PROFESSIONAL PROFILE</h1>
+      <p>
+        Professional Profile of
+        <strong>Suraj Kumar (DevOps)</strong>
+      </p>
+    </div>
+
+    <div class="skills">
+      <span>DevOps</span>
+      <span>Cloud Computing</span>
+      <span>Linux</span>
+      <span>Networking</span>
+      <span>IT Technology</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT DETAILS -->
+<section class="contact-section" id="contact">
+
+  <h2 class="section-title">Contact Suraj Kumar</h2>
+
+  <div class="contact-card">
+
+    <!-- WHATSAPP -->
+    <div class="contact-item">
+      <div class="contact-icon">🟢</div>
+
+      <div class="contact-info">
+        <h3>WhatsApp / Mobile</h3>
+        <p>7462948078</p>
+      </div>
+
+      <a class="contact-link whatsapp"
+         href="https://wa.me/917462948078"
+         target="_blank"
+         rel="noopener">
+        WhatsApp Me
+      </a>
+    </div>
+
+    <!-- GMAIL -->
+    <div class="contact-item">
+      <div class="contact-icon">📧</div>
+
+      <div class="contact-info">
+        <h3>Personal Gmail</h3>
+        <p>sksmailbox7@gmail.com</p>
+      </div>
+
+      <a class="contact-link gmail"
+         href="mailto:sksmailbox7@gmail.com">
+        Send Email
+      </a>
+    </div>
+
+    <!-- AMAZON ID -->
+    <div class="contact-item">
+      <div class="contact-icon">📨</div>
+
+      <div class="contact-info">
+        <h3>Amazon ID</h3>
+        <p>csurshar@amazon.com</p>
+      </div>
+
+      <a class="contact-link"
+         href="mailto:csurshar@amazon.com">
+        Email ID
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <h2>amazon | Professional Profile</h2>
+
+  <p>Technology | DevOps | Cloud | Innovation</p>
+
+  <p>Profile Owner: <strong>Suraj Kumar</strong></p>
+
+  <p>DevOps Engineer & Website Developer</p>
+
+  <p>WhatsApp: 7462948078</p>
+
+  <p>Gmail: sksmailbox7@gmail.com</p>
+
+  <p>© 2026 Suraj Kumar. All Rights Reserved.</p>
+
+  <small>
+    Personal profile website. Not an official Amazon website.
+    No official affiliation is implied.
+  </small>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+const defaultPosts = [
+  {
+    title: "Artificial Intelligence",
+    category: "AI Technology",
+    description: "Explore how Artificial Intelligence is changing technology.",
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800"
+  },
+  {
+    title: "Cyber Security",
+    category: "Security",
+    description: "Learn about online safety and data protection.",
+    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800"
+  },
+  {
+    title: "Modern Computer Technology",
+    category: "Computer",
+    description: "Discover new innovations in computer technology.",
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800"
+  }
+];
+
+let posts = [];
+
+try {
+  const saved = localStorage.getItem("amazonProfilePosts");
+  posts = saved ? JSON.parse(saved) : defaultPosts;
+
+  if (!Array.isArray(posts)) {
+    posts = defaultPosts;
+  }
+} catch (error) {
+  posts = defaultPosts;
+}
+
+function savePosts() {
+  localStorage.setItem(
+    "amazonProfilePosts",
+    JSON.stringify(posts)
+  );
+}
+
+function renderPosts() {
+  const list = document.getElementById("postList");
+  list.innerHTML = "";
+
+  posts.forEach((post, index) => {
+
+    const card = document.createElement("div");
+    card.className = "post";
+
+    const img = document.createElement("img");
+    img.src = post.image;
+    img.alt = post.title;
+
+    const content = document.createElement("div");
+    content.className = "post-content";
+
+    const title = document.createElement("h3");
+    title.textContent = post.title;
+
+    const category = document.createElement("small");
+    category.textContent = post.category;
+
+    const description = document.createElement("p");
+    description.textContent = post.description;
+
+    const del = document.createElement("button");
+    del.className = "delete-btn";
+    del.textContent = "Delete Post";
+
+    del.onclick = () => {
+      if (confirm("Delete this post?")) {
+        posts.splice(index, 1);
+        savePosts();
+        renderPosts();
+      }
+    };
+
+    content.append(title, category, description, del);
+    card.append(img, content);
+    list.appendChild(card);
+  });
+}
+
+function addPost() {
+
+  const title = document.getElementById("postTitle").value.trim();
+  const category = document.getElementById("postCategory").value;
+  const description = document.getElementById("postDescription").value.trim();
+  const file = document.getElementById("postImage").files[0];
+
+  if (!title || !description || !file) {
+    alert("Please fill all fields and upload a photo!");
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select a valid image!");
+    return;
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+    alert("Image must be smaller than 2 MB!");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(event) {
+
+    posts.unshift({
+      title,
+      category,
+      description,
+      image: event.target.result
+    });
+
+    try {
+      savePosts();
+      renderPosts();
+
+      document.getElementById("postTitle").value = "";
+      document.getElementById("postDescription").value = "";
+      document.getElementById("postImage").value = "";
+
+      alert("Post published successfully!");
+
+    } catch (error) {
+      posts.shift();
+      alert("Storage full. Please use a smaller image.");
+    }
+  };
+
+  reader.readAsDataURL(file);
+}
+
+renderPosts();
+
+</script>
+
+</body>
+</html>
